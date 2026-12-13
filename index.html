@@ -1,6 +1,28 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPR3H7R6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  (function(){
+    var fired = {};
+    function once(name, params){ if(fired[name]) return; fired[name]=1; try{ gtag('event', name, params||{}); }catch(e){} }
+    function ev(name, params){ try{ gtag('event', name, params||{}); }catch(e){} }
+    document.addEventListener('click', function(e){
+      var el = e.target && e.target.closest ? e.target.closest('button, [data-tab], .act, .nav-btn, #wStart, #wDemo') : null;
+      if(!el) return;
+      var id = el.id || '';
+      var tab = el.getAttribute('data-tab') || '';
+      if(id === 'wStart' || id === 'wDemo') ev('walk_start', { mode: id === 'wDemo' ? 'practice' : 'real' });
+      else if(tab) ev('tab_switch', { tab: tab });
+      else if(el.classList && el.classList.contains('act')) once('first_care_action', { id: id || (el.textContent||'').trim().slice(0,20) });
+      else if(/시작|start|はじめる/i.test(el.textContent||'')) once('onboarding_start');
+    }, true);
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6efe4">
